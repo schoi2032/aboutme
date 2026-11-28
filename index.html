@@ -41,25 +41,47 @@
     .wordmark { font-weight: 700; }
     .intro {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
       align-items: center;
       gap: 2rem;
       padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5.5rem);
     }
 
-    .code-note {
-      margin: 0;
-      padding: 1.25rem 1.5rem;
-      border: 1px solid var(--rule);
-      border-radius: .75rem;
-      background: #f8faf6;
-      box-shadow: .375rem .375rem 0 #255b4214;
-      color: var(--accent);
-      font: .875rem/1.65 ui-monospace, monospace;
-      transform: rotate(3deg);
+    .terminal[hidden] { display: none; }
+    .terminal {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #2f493a;
+      border-radius: .875rem;
+      background: #18271f;
+      color: #dce9de;
+      box-shadow: .5rem .5rem 0 #255b4222;
+      font: .875rem/1.6 ui-monospace, monospace;
     }
 
-    .code-note span { color: var(--muted); }
+    .terminal h2 {
+      padding: .65rem 1rem;
+      border-bottom: 1px solid #405b49;
+      background: #23382c;
+      font: inherit;
+    }
+
+    .terminal-body { padding: .85rem 1rem 1rem; }
+    .terminal-output { min-height: 4.5em; margin: 0 0 .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .terminal form { display: flex; align-items: center; gap: .5rem; }
+    .terminal input, .terminal button {
+      border: 1px solid #658471;
+      border-radius: .3rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+    .terminal input { width: 100%; min-width: 0; padding: .35rem .45rem; }
+    .terminal button { padding: .25rem .55rem; cursor: pointer; }
+    .terminal button:hover { background: #365442; }
+    .terminal :focus-visible { outline: 2px solid #b9e0be; outline-offset: 2px; }
+    .terminal-commands { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+
     .detail { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; }
 
     .location {
@@ -109,7 +131,7 @@
 
     @media (max-width: 44rem) {
       .intro { grid-template-columns: 1fr; }
-      .code-note { justify-self: start; transform: none; }
+      .terminal { width: min(100%, 25rem); }
     }
 
     @media (max-width: 38rem) {
@@ -132,8 +154,22 @@
           <p class="bio">Hi, I’m Shane. I like writing code and learning how things work by building them.</p>
           <p class="detail">From Korea</p>
         </div>
-        <pre class="code-note" aria-hidden="true"><code><span>// hello, world</span>
-console.log("Hi!");</code></pre>
+        <section class="terminal" aria-labelledby="terminal-title" hidden>
+          <h2 id="terminal-title">shane@home</h2>
+          <div class="terminal-body">
+            <p class="terminal-output" id="terminal-output" role="status">Hello, world! Try a command below.</p>
+            <form id="terminal-form">
+              <label for="command" aria-label="Terminal command">$</label>
+              <input id="command" type="text" placeholder="help" autocomplete="off" spellcheck="false">
+              <button type="submit">Run</button>
+            </form>
+            <div class="terminal-commands">
+              <button type="button" data-command="help">help</button>
+              <button type="button" data-command="whoami">whoami</button>
+              <button type="button" data-command="github">github</button>
+            </div>
+          </div>
+        </section>
       </section>
       <section class="contact" id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Get in touch</h2>
@@ -154,5 +190,40 @@ console.log("Hi!");</code></pre>
       </section>
     </main>
   </div>
+  <script>
+    const terminal = document.querySelector('.terminal');
+    const form = document.querySelector('#terminal-form');
+    const input = document.querySelector('#command');
+    const output = document.querySelector('#terminal-output');
+
+    const commands = new Map([
+      ['help', 'whoami, github, clear. There might be a cat hiding here.'],
+      ['whoami', 'Shane Choi — programmer.'],
+      ['github', 'Find me on GitHub: @schoi2032'],
+      ['clear', ''],
+      ['cat', '=^.^=  You found the terminal cat!']
+    ]);
+
+    function runCommand(value) {
+      const command = value.trim().toLowerCase();
+      if (!command) return;
+      const response = commands.get(command);
+      output.textContent = command === 'clear'
+        ? 'Terminal cleared.'
+        : '$ ' + command + '\n' + (response ?? 'Unknown command. Try help.');
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      runCommand(input.value);
+      input.value = '';
+    });
+
+    for (const button of terminal.querySelectorAll('[data-command]')) {
+      button.addEventListener('click', () => runCommand(button.dataset.command));
+    }
+
+    terminal.hidden = false;
+  </script>
 </body>
 </html>
