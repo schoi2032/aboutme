@@ -9,7 +9,7 @@
     :root {
       color-scheme: light;
       font-family: system-ui, sans-serif;
-      background: #f6f7f4;
+      background: #f3f5ef;
       color: #181d19;
       --muted: #4e5951;
       --accent: #255b42;
@@ -17,7 +17,14 @@
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; border-top: 5px solid var(--accent); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      border-top: 5px solid var(--accent);
+      background:
+        radial-gradient(ellipse at 82% 8%, #d9e6d4, transparent 55%),
+        radial-gradient(circle, #255b4222 1px, transparent 1px) 0 0 / 22px 22px;
+    }
     .page { width: min(52rem, calc(100% - 3rem)); margin-inline: auto; }
 
     header {
@@ -32,7 +39,28 @@
 
     header a { color: inherit; }
     .wordmark { font-weight: 700; }
-    .intro { padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5.5rem); }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2rem;
+      padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5.5rem);
+    }
+
+    .code-note {
+      margin: 0;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--rule);
+      border-radius: .75rem;
+      background: #f8faf6;
+      box-shadow: .375rem .375rem 0 #255b4214;
+      color: var(--accent);
+      font: .875rem/1.65 ui-monospace, monospace;
+      transform: rotate(3deg);
+    }
+
+    .code-note span { color: var(--muted); }
+    .detail { margin: .9rem 0 0; color: var(--muted); font-size: .875rem; }
 
     .location {
       margin: 0 0 1rem;
@@ -79,6 +107,11 @@
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
+    @media (max-width: 44rem) {
+      .intro { grid-template-columns: 1fr; }
+      .code-note { justify-self: start; transform: none; }
+    }
+
     @media (max-width: 38rem) {
       .contact { grid-template-columns: 1fr; }
       .contact-row { grid-template-columns: 1fr; }
@@ -93,9 +126,14 @@
     </header>
     <main>
       <section class="intro" aria-labelledby="name">
-        <p class="location">Programmer · Korea</p>
-        <h1 id="name">Shane Choi</h1>
-        <p class="bio">Hi, I’m Shane. I like writing code and learning how things work by building them.</p>
+        <div>
+          <p class="location">Programmer</p>
+          <h1 id="name">Shane Choi</h1>
+          <p class="bio">Hi, I’m Shane. I like writing code and learning how things work by building them.</p>
+          <p class="detail">From Korea</p>
+        </div>
+        <pre class="code-note" aria-hidden="true"><code><span>// hello, world</span>
+console.log("Hi!");</code></pre>
       </section>
       <section class="contact" id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Get in touch</h2>
