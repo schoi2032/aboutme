@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shane Choi, a programmer from Korea.">
+  <title>Shane Choi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      background: #f6f7f4;
+      color: #181d19;
+      --muted: #4e5951;
+      --accent: #255b42;
+      --rule: #cdd4cc;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; border-top: 5px solid var(--accent); }
+    .page { width: min(52rem, calc(100% - 3rem)); margin-inline: auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: .9375rem;
+    }
+
+    header a { color: inherit; }
+    .wordmark { font-weight: 700; }
+    .intro { padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5.5rem); }
+
+    .location {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font: 600 .875rem/1.5 ui-monospace, monospace;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 11vw, 7rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    .bio {
+      max-width: 35ch;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+      line-height: 1.6;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: .75rem 2rem;
+      padding-block: 1.75rem 4rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 { margin: 0; font-size: 1.125rem; }
+    dl { margin: 0; }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: .25rem 1rem;
+      padding-block: .85rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .contact-row:first-child { padding-top: 0; }
+    dt { color: var(--muted); font-size: .875rem; line-height: 1.75; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 38rem) {
+      .contact { grid-template-columns: 1fr; }
+      .contact-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <span class="wordmark">Shane Choi</span>
+      <nav aria-label="Main"><a href="#contact">Contact</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="name">
+        <p class="location">Programmer · Korea</p>
+        <h1 id="name">Shane Choi</h1>
+        <p class="bio">Hi, I’m Shane. I like writing code and learning how things work by building them.</p>
+      </section>
+      <section class="contact" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Get in touch</h2>
+        <dl>
+          <div class="contact-row">
+            <dt>Personal email</dt>
+            <dd><a href="mailto:shanechoi0130@gmail.com">shanechoi0130@gmail.com</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>School email</dt>
+            <dd><a href="mailto:schoi2032@chadwickschool.org">schoi2032@chadwickschool.org</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/schoi2032">@schoi2032</a></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
